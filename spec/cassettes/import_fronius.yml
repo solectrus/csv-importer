@@ -1,0 +1,323 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: http://<INFLUX_HOST>:8086/api/v2/write?bucket=<INFLUX_BUCKET>&org=<INFLUX_ORG>&precision=s
+    body:
+      encoding: UTF-8
+      string: |-
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=876i,house_power=876i,inverter_power=0i 1796079600
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796079900
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796080200
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=132i,house_power=132i,inverter_power=0i 1796080500
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796080800
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796081100
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796081400
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796081700
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796082000
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796082300
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796082600
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=240i,house_power=240i,inverter_power=0i 1796082900
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796083200
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796083500
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=252i,house_power=252i,inverter_power=0i 1796083800
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=240i,house_power=240i,inverter_power=0i 1796084100
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=240i,house_power=240i,inverter_power=0i 1796084400
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796084700
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796085000
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796085300
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796085600
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796085900
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796086200
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796086500
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796086800
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=204i,house_power=204i,inverter_power=0i 1796087100
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796087400
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796087700
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796088000
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=132i,house_power=132i,inverter_power=0i 1796088300
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796088600
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796088900
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796089200
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796089500
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796089800
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796090100
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796090400
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796090700
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796091000
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796091300
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796091600
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796091900
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=132i,house_power=132i,inverter_power=0i 1796092200
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=168i,house_power=168i,inverter_power=0i 1796092500
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=240i,house_power=240i,inverter_power=0i 1796092800
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796093100
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796093400
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796093700
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1872i,house_power=1872i,inverter_power=0i 1796094000
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796094300
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796094600
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796094900
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796095200
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796095500
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=276i,house_power=276i,inverter_power=0i 1796095800
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=312i,house_power=312i,inverter_power=0i 1796096100
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=324i,house_power=324i,inverter_power=0i 1796096400
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=852i,house_power=852i,inverter_power=0i 1796096700
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=3792i,house_power=3792i,inverter_power=0i 1796097000
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2172i,house_power=2172i,inverter_power=0i 1796097300
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=840i,house_power=840i,inverter_power=0i 1796097600
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=288i,house_power=288i,inverter_power=0i 1796097900
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=192i,house_power=192i,inverter_power=0i 1796098200
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1104i,house_power=1104i,inverter_power=0i 1796098500
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=168i,house_power=168i,inverter_power=0i 1796098800
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=168i,house_power=168i,inverter_power=0i 1796099100
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796099400
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=156i,house_power=156i,inverter_power=0i 1796099700
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796100000
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796100300
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=144i,house_power=144i,inverter_power=0i 1796100600
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=156i,house_power=156i,inverter_power=0i 1796100900
+        Fronius bat_fuel_charge=5.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=108i,house_power=108i,inverter_power=0i 1796101200
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=122i,house_power=122i,inverter_power=0i 1796101500
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=274i,house_power=274i,inverter_power=0i 1796101800
+        Fronius bat_fuel_charge=7.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=288i,house_power=288i,inverter_power=0i 1796102100
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=243i,house_power=243i,inverter_power=0i 1796102400
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=264i,house_power=264i,inverter_power=0i 1796102700
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=240i,house_power=240i,inverter_power=0i 1796103000
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796103300
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=252i,house_power=252i,inverter_power=0i 1796103600
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796103900
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796104200
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796104500
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=252i,house_power=252i,inverter_power=0i 1796104800
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=228i,inverter_power=0i 1796105100
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=216i,house_power=216i,inverter_power=0i 1796105400
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796105700
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=132i,house_power=132i,inverter_power=0i 1796106000
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=120i,house_power=120i,inverter_power=0i 1796106300
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=192i,house_power=192i,inverter_power=0i 1796106600
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=348i,house_power=348i,inverter_power=0i 1796106900
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=396i,house_power=396i,inverter_power=0i 1796107200
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=408i,house_power=408i,inverter_power=0i 1796107500
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=528i,house_power=528i,inverter_power=0i 1796107800
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=372i,house_power=372i,inverter_power=0i 1796108100
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=264i,house_power=264i,inverter_power=0i 1796108400
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=180i,house_power=180i,inverter_power=0i 1796108700
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1176i,house_power=1176i,inverter_power=0i 1796109000
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=624i,house_power=624i,inverter_power=0i 1796109300
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=288i,house_power=288i,inverter_power=0i 1796109600
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=324i,house_power=324i,inverter_power=0i 1796109900
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=336i,house_power=336i,inverter_power=0i 1796110200
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=312i,house_power=312i,inverter_power=0i 1796110500
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=468i,house_power=490i,inverter_power=22i 1796110800
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=324i,house_power=392i,inverter_power=68i 1796111100
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=324i,house_power=398i,inverter_power=74i 1796111400
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=300i,house_power=382i,inverter_power=82i 1796111700
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=300i,house_power=391i,inverter_power=91i 1796112000
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=288i,house_power=390i,inverter_power=102i 1796112300
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=288i,house_power=389i,inverter_power=101i 1796112600
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=228i,house_power=334i,inverter_power=106i 1796112900
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=276i,house_power=399i,inverter_power=123i 1796113200
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=252i,house_power=375i,inverter_power=124i 1796113500
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=372i,house_power=497i,inverter_power=126i 1796113800
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=348i,house_power=484i,inverter_power=137i 1796114100
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=216i,house_power=366i,inverter_power=151i 1796114400
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=336i,house_power=495i,inverter_power=160i 1796114700
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=96i,house_power=259i,inverter_power=164i 1796115000
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=60i,house_power=231i,inverter_power=172i 1796115300
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=180i,house_power=351i,inverter_power=172i 1796115600
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=84i,house_power=257i,inverter_power=174i 1796115900
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=48i,house_power=229i,inverter_power=182i 1796116200
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=60i,house_power=243i,inverter_power=184i 1796116500
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=360i,house_power=549i,inverter_power=191i 1796116800
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=192i,house_power=387i,inverter_power=197i 1796117100
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=96i,house_power=293i,inverter_power=199i 1796117400
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=864i,house_power=1083i,inverter_power=220i 1796117700
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=876i,house_power=1098i,inverter_power=223i 1796118000
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=396i,house_power=604i,inverter_power=209i 1796118300
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=4i,grid_power_minus=0i,grid_power_plus=708i,house_power=922i,inverter_power=218i 1796118600
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=10i,grid_power_minus=0i,grid_power_plus=732i,house_power=960i,inverter_power=238i 1796118900
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=5i,grid_power_minus=0i,grid_power_plus=72i,house_power=321i,inverter_power=254i 1796119200
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=84i,house_power=327i,inverter_power=244i 1796119500
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=948i,house_power=1192i,inverter_power=246i 1796119800
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=840i,house_power=1087i,inverter_power=248i 1796120100
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=84i,house_power=356i,inverter_power=273i 1796120400
+        Fronius bat_fuel_charge=6.3,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=204i,house_power=474i,inverter_power=271i 1796120700
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=96i,house_power=346i,inverter_power=252i 1796121000
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=432i,house_power=667i,inverter_power=237i 1796121300
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=192i,house_power=452i,inverter_power=261i 1796121600
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=168i,house_power=397i,inverter_power=231i 1796121900
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=108i,house_power=329i,inverter_power=222i 1796122200
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=96i,house_power=307i,inverter_power=212i 1796122500
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=72i,house_power=287i,inverter_power=216i 1796122800
+        Fronius bat_fuel_charge=6.2,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=60i,house_power=293i,inverter_power=234i 1796123100
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=204i,house_power=458i,inverter_power=256i 1796123400
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=84i,house_power=329i,inverter_power=246i 1796123700
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=108i,house_power=339i,inverter_power=233i 1796124000
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=96i,house_power=329i,inverter_power=235i 1796124300
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=5i,grid_power_minus=12i,grid_power_plus=12i,house_power=239i,inverter_power=244i 1796124600
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=12i,house_power=243i,inverter_power=231i 1796124900
+        Fronius bat_fuel_charge=6.1,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=144i,house_power=377i,inverter_power=235i 1796125200
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=3i,grid_power_minus=0i,grid_power_plus=96i,house_power=320i,inverter_power=227i 1796125500
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=3i,grid_power_minus=0i,grid_power_plus=348i,house_power=546i,inverter_power=201i 1796125800
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=828i,house_power=1027i,inverter_power=201i 1796126100
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=504i,house_power=689i,inverter_power=187i 1796126400
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=324i,house_power=511i,inverter_power=189i 1796126700
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=1092i,house_power=1284i,inverter_power=194i 1796127000
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=552i,house_power=738i,inverter_power=188i 1796127300
+        Fronius bat_fuel_charge=6.0,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=264i,house_power=442i,inverter_power=180i 1796127600
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=312i,house_power=493i,inverter_power=183i 1796127900
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=204i,house_power=374i,inverter_power=171i 1796128200
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=216i,house_power=386i,inverter_power=172i 1796128500
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=1980i,house_power=2136i,inverter_power=157i 1796128800
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=2040i,house_power=2198i,inverter_power=159i 1796129100
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=660i,house_power=818i,inverter_power=159i 1796129400
+        Fronius bat_fuel_charge=5.9,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=444i,house_power=590i,inverter_power=148i 1796129700
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=132i,house_power=273i,inverter_power=142i 1796130000
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=264i,house_power=402i,inverter_power=138i 1796130300
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=132i,house_power=262i,inverter_power=131i 1796130600
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=120i,house_power=257i,inverter_power=138i 1796130900
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=1476i,house_power=1604i,inverter_power=129i 1796131200
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=804i,house_power=938i,inverter_power=135i 1796131500
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=228i,house_power=373i,inverter_power=146i 1796131800
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=156i,house_power=336i,inverter_power=181i 1796132100
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=96i,house_power=269i,inverter_power=174i 1796132400
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=204i,house_power=365i,inverter_power=163i 1796132700
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=1848i,house_power=2000i,inverter_power=153i 1796133000
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=552i,house_power=692i,inverter_power=142i 1796133300
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=6i,grid_power_minus=0i,grid_power_plus=0i,house_power=144i,inverter_power=151i 1796133600
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=252i,house_power=388i,inverter_power=138i 1796133900
+        Fronius bat_fuel_charge=5.7,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=120i,house_power=241i,inverter_power=123i 1796134200
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=132i,house_power=239i,inverter_power=109i 1796134500
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=144i,house_power=243i,inverter_power=102i 1796134800
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=2i,grid_power_minus=0i,grid_power_plus=144i,house_power=239i,inverter_power=97i 1796135100
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=288i,house_power=375i,inverter_power=89i 1796135400
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=204i,house_power=292i,inverter_power=89i 1796135700
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=276i,house_power=352i,inverter_power=77i 1796136000
+        Fronius bat_fuel_charge=5.6,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=192i,house_power=244i,inverter_power=53i 1796136300
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=960i,house_power=1002i,inverter_power=43i 1796136600
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=1i,grid_power_minus=0i,grid_power_plus=408i,house_power=443i,inverter_power=36i 1796136900
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=252i,house_power=272i,inverter_power=20i 1796137200
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=396i,house_power=396i,inverter_power=0i 1796137500
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=540i,house_power=540i,inverter_power=0i 1796137800
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=336i,house_power=336i,inverter_power=0i 1796138100
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=336i,house_power=336i,inverter_power=0i 1796138400
+        Fronius bat_fuel_charge=5.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=408i,house_power=408i,inverter_power=0i 1796138700
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796139000
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=408i,house_power=408i,inverter_power=0i 1796139300
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796139600
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796139900
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=444i,house_power=444i,inverter_power=0i 1796140200
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1248i,house_power=1248i,inverter_power=0i 1796140500
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=624i,house_power=624i,inverter_power=0i 1796140800
+        Fronius bat_fuel_charge=5.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=600i,house_power=600i,inverter_power=0i 1796141100
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=528i,house_power=528i,inverter_power=0i 1796141400
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=624i,house_power=624i,inverter_power=0i 1796141700
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=504i,house_power=504i,inverter_power=0i 1796142000
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796142300
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=384i,house_power=384i,inverter_power=0i 1796142600
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=396i,house_power=396i,inverter_power=0i 1796142900
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=504i,house_power=504i,inverter_power=0i 1796143200
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=396i,house_power=396i,inverter_power=0i 1796143500
+        Fronius bat_fuel_charge=5.3,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=408i,house_power=408i,inverter_power=0i 1796143800
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796144100
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=420i,house_power=420i,inverter_power=0i 1796144400
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=468i,house_power=468i,inverter_power=0i 1796144700
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=612i,house_power=612i,inverter_power=0i 1796145000
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796145300
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=612i,house_power=612i,inverter_power=0i 1796145600
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796145900
+        Fronius bat_fuel_charge=5.2,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=468i,house_power=468i,inverter_power=0i 1796146200
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796146500
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=600i,house_power=600i,inverter_power=0i 1796146800
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=588i,house_power=588i,inverter_power=0i 1796147100
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=612i,house_power=612i,inverter_power=0i 1796147400
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=624i,house_power=624i,inverter_power=0i 1796147700
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=684i,house_power=684i,inverter_power=0i 1796148000
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=576i,house_power=576i,inverter_power=0i 1796148300
+        Fronius bat_fuel_charge=5.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=576i,house_power=576i,inverter_power=0i 1796148600
+        Fronius bat_fuel_charge=5.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=585i,house_power=586i,inverter_power=0i 1796148900
+        Fronius bat_fuel_charge=5.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=615i,house_power=615i,inverter_power=0i 1796149200
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=701i,house_power=701i,inverter_power=0i 1796149500
+        Fronius bat_fuel_charge=7.1,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=640i,house_power=640i,inverter_power=0i 1796149800
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=592i,house_power=592i,inverter_power=0i 1796150100
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=576i,house_power=576i,inverter_power=0i 1796150400
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=660i,house_power=660i,inverter_power=0i 1796150700
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2004i,house_power=2004i,inverter_power=0i 1796151000
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=576i,house_power=576i,inverter_power=0i 1796151300
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=708i,house_power=708i,inverter_power=0i 1796151600
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=504i,house_power=504i,inverter_power=0i 1796151900
+        Fronius bat_fuel_charge=7.0,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796152200
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=552i,house_power=552i,inverter_power=0i 1796152500
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=504i,house_power=504i,inverter_power=0i 1796152800
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=456i,house_power=456i,inverter_power=0i 1796153100
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=456i,house_power=456i,inverter_power=0i 1796153400
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=456i,house_power=456i,inverter_power=0i 1796153700
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=588i,house_power=588i,inverter_power=0i 1796154000
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=456i,house_power=456i,inverter_power=0i 1796154300
+        Fronius bat_fuel_charge=6.9,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796154600
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=480i,house_power=480i,inverter_power=0i 1796154900
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=456i,house_power=456i,inverter_power=0i 1796155200
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=444i,house_power=444i,inverter_power=0i 1796155500
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=576i,house_power=576i,inverter_power=0i 1796155800
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=468i,house_power=468i,inverter_power=0i 1796156100
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=516i,house_power=516i,inverter_power=0i 1796156400
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=648i,house_power=648i,inverter_power=0i 1796156700
+        Fronius bat_fuel_charge=6.8,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=564i,house_power=564i,inverter_power=0i 1796157000
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=504i,house_power=504i,inverter_power=0i 1796157300
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=516i,house_power=516i,inverter_power=0i 1796157600
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=492i,house_power=492i,inverter_power=0i 1796157900
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=468i,house_power=468i,inverter_power=0i 1796158200
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=444i,house_power=444i,inverter_power=0i 1796158500
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=384i,house_power=384i,inverter_power=0i 1796158800
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1716i,house_power=1716i,inverter_power=0i 1796159100
+        Fronius bat_fuel_charge=6.7,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2076i,house_power=2076i,inverter_power=0i 1796159400
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2076i,house_power=2076i,inverter_power=0i 1796159700
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2076i,house_power=2076i,inverter_power=0i 1796160000
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2064i,house_power=2064i,inverter_power=0i 1796160300
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2052i,house_power=2052i,inverter_power=0i 1796160600
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=2028i,house_power=2028i,inverter_power=0i 1796160900
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796161200
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796161500
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796161800
+        Fronius bat_fuel_charge=6.6,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796162100
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796162400
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796162700
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1944i,house_power=1944i,inverter_power=0i 1796163000
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796163300
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1944i,house_power=1944i,inverter_power=0i 1796163600
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1968i,house_power=1968i,inverter_power=0i 1796163900
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796164200
+        Fronius bat_fuel_charge=6.5,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796164500
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796164800
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796165100
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1932i,house_power=1932i,inverter_power=0i 1796165400
+        Fronius bat_fuel_charge=6.4,bat_power_minus=0i,bat_power_plus=0i,grid_power_minus=0i,grid_power_plus=1956i,house_power=1956i,inverter_power=0i 1796165700
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - influxdb-client-ruby/3.2.0
+      Authorization:
+      - Token <INFLUX_TOKEN_WRITE>
+      Content-Type:
+      - text/plain
+  response:
+    status:
+      code: 204
+      message: No Content
+    headers:
+      X-Influxdb-Build:
+      - OSS
+      X-Influxdb-Version:
+      - v2.10.1
+      Date:
+      - Mon, 07 Dec 2026 14:41:01 GMT
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Mon, 07 Dec 2026 14:41:01 GMT
+recorded_with: VCR 6.4.1

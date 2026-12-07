@@ -8,6 +8,7 @@ describe CsvProbe do
       'spec/data/senec/*.csv' => SenecAdapter,
       'spec/data/sungrow/*.csv' => SungrowAdapter,
       'spec/data/solaredge/*.csv' => SolaredgeAdapter,
+      'spec/data/fronius*/*.csv' => FroniusAdapter,
     }.each do |pattern, adapter_class|
       Dir.glob(pattern).each do |file_path|
         it "returns #{adapter_class} for #{file_path}" do

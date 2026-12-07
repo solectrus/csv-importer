@@ -56,6 +56,14 @@ describe Import do
 
       it { is_expected.to eq(2) }
     end
+
+    context 'with the Fronius export',
+            vcr: { cassette_name: 'import_fronius' } do
+      let(:folder) { 'fronius' }
+      let(:measurement) { 'Fronius' }
+
+      it { is_expected.to eq(1) }
+    end
   end
 
   describe '#process' do

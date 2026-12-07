@@ -19,20 +19,39 @@ The format is detected automatically from the first line of each file, so you ca
 - **SENEC** — exported from mein-senec.de, one row per reading
 - **Sungrow** — exported from portaleu.isolarcloud.com, one row per reading
 - **SolarEdge** — exported from monitoring.solaredge.com, one row per day, which the importer spreads over 288 points of 5 minutes each (see [details in the wiki](https://github.com/solectrus/csv-importer/wiki/SolarEdge))
+- **Fronius** — a report of detail data from solarweb.com, one row per 5 minutes
 
 Not every format carries every sensor:
 
-| Sensor                    |   SENEC    | Sungrow | SolarEdge  |
-| ------------------------- | :--------: | :-----: | :--------: |
-| Inverter power            |     ✓      |    ✓    |     ✓      |
-| House power               |     ✓      |    ✓    | calculated |
-| Grid import power         |     ✓      |    ✓    |     ✓      |
-| Grid export power         |     ✓      |    ✓    |     ✓      |
-| Battery charging power    |     ✓      |    ✓    |     –      |
-| Battery discharging power |     ✓      |    ✓    |     –      |
-| Battery state of charge   | if present |    –    |     –      |
+| Sensor                    |   SENEC    | Sungrow | SolarEdge  |  Fronius   |
+| ------------------------- | :--------: | :-----: | :--------: | :--------: |
+| Inverter power            |     ✓      |    ✓    |     ✓      |     ✓      |
+| House power               |     ✓      |    ✓    | calculated |     ✓      |
+| Grid import power         |     ✓      |    ✓    |     ✓      |     ✓      |
+| Grid export power         |     ✓      |    ✓    |     ✓      |     ✓      |
+| Battery charging power    |     ✓      |    ✓    |     –      | if present |
+| Battery discharging power |     ✓      |    ✓    |     –      | if present |
+| Battery state of charge   | if present |    –    |     –      | if present |
 
 SolarEdge exports no house reading, so the importer calculates it: what the inverter made, plus what came from the grid, less what went to it.
+
+Fronius Solarweb requires a paid Premium account to export detail data. Create a custom report in steps of 5 minutes and select the columns under **Energy balance / Energiebilanz**. German and English column names are supported:
+
+| German column name             | English column name |
+| ------------------------------ | ------------------- |
+| `Datum und Uhrzeit`            | `Date and time`     |
+| `PV Produktion`                | `PV production`     |
+| `Verbrauch`                    | `Consumption`       |
+| `Energie vom Netz bezogen`     | `Energy from grid`  |
+| `Energie ins Netz eingespeist` | `Energy to grid`    |
+
+For the battery, add `Energie in Batterie gespeichert` / `Energy to battery`, `Energie aus Batterie bezogen` / `Energy from battery` and `State of charge combined`. If the report has no `State of charge combined`, the importer reads the column of one device, `State of Charge | <device name>`. The importer ignores all other columns.
+
+Each report can cover up to one year. Older data remains available at its original 5-minute resolution, so export one file per year for a longer history. See the [sample reports and export details](https://github.com/solectrus/csv-importer/issues/712#issuecomment-7490149103).
+
+Solarweb reports the energy of each step in Wh, and the importer writes it as the average power of that step (Wh × 12 = W). If the first two rows of a report are not 5 minutes apart, the importer stops with an error. The importer skips empty cells and `n/a`, but keeps readings of zero.
+
+On the day the clock moves back in autumn, one hour occurs twice. In `Europe/Berlin`, this is the hour from 02:00 to 03:00. Solarweb shows this hour only once and adds up the readings of the two hours. The importer gives one half of each reading to each of the two hours. For the battery state of charge, the half of the sum is the average of the two readings. The day the clock moves forward needs no special treatment.
 
 ## Usage with HELIOS (recommended)
 
