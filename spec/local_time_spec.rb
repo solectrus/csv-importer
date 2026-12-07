@@ -67,4 +67,71 @@ describe LocalTime do
       expect(described_class.zone.name).to eq('Europe/Berlin')
     end
   end
+
+  describe '#repeat' do
+    # 02:00 to 02:59 exists twice in Europe/Berlin on 2025-10-26
+    it 'finds the second occurrence of the first stamp in the repeated hour' do
+      first = local_time.epoch(2025, 10, 26, 2, 0, 0)
+
+      expect(local_time.repeat(first)).to eq(first + 3600)
+    end
+
+    it 'finds the second occurrence of the last stamp in the repeated hour' do
+      first = local_time.epoch(2025, 10, 26, 2, 55, 0)
+
+      expect(local_time.repeat(first)).to eq(first + 3600)
+    end
+
+    it 'finds nothing for the stamp before the repeated hour' do
+      expect(local_time.repeat(local_time.epoch(2025, 10, 26, 1, 55, 0))).to be_nil
+    end
+
+    it 'finds nothing for the stamp after the repeated hour' do
+      expect(local_time.repeat(local_time.epoch(2025, 10, 26, 3, 0, 0))).to be_nil
+    end
+
+    it 'finds nothing on the day the clock moves forward' do
+      expect(local_time.repeat(local_time.epoch(2025, 3, 30, 1, 55, 0))).to be_nil
+    end
+
+    it 'finds the repeated hour after a stamp of the summer before' do
+      local_time.repeat(local_time.epoch(2025, 7, 1, 12, 0, 0))
+      first = local_time.epoch(2025, 10, 26, 2, 30, 0)
+
+      expect(local_time.repeat(first)).to eq(first + 3600)
+    end
+
+    it 'finds nothing after the repeated hour' do
+      local_time.repeat(local_time.epoch(2025, 10, 26, 2, 30, 0))
+
+      expect(local_time.repeat(local_time.epoch(2025, 10, 26, 3, 30, 0))).to be_nil
+    end
+
+    context 'with stamps in the same period of the clock' do
+      let(:timezone) { TZInfo::Timezone.get(zone_name) }
+
+      before do
+        allow(TZInfo::Timezone).to receive(:get).and_return(timezone)
+        allow(timezone).to receive(:period_for).and_call_original
+      end
+
+      it 'looks up the period once' do
+        local_time.repeat(local_time.epoch(2025, 1, 1, 0, 0, 0))
+        local_time.repeat(local_time.epoch(2025, 1, 1, 0, 5, 0))
+
+        expect(timezone).to have_received(:period_for).twice
+      end
+    end
+
+    context 'with a zone that never moves the clock' do
+      let(:zone_name) { 'UTC' }
+
+      # The only period has neither a start nor an end.
+      it 'finds nothing within its open period' do
+        local_time.repeat(0)
+
+        expect(local_time.repeat(4_000_000_000)).to be_nil
+      end
+    end
+  end
 end

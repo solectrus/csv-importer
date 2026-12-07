@@ -33,4 +33,28 @@ class LocalTime
 
     epoch(jumped.year, jumped.month, jumped.day, jumped.hour, jumped.min, jumped.sec)
   end
+
+  # The second moment the clock shows the time of `epoch`, one hour later on
+  # the day the clock moves back. Nil when the clock shows that time once.
+  #
+  # Asked for every row of a file. Two lookups in TZInfo cost about 40% of the
+  # time a Fronius row takes, so the period of the last lookup is kept: the
+  # offset is constant within it, and the clock repeats no time there.
+  def repeat(epoch)
+    later = epoch + 3600
+    return if @period&.cover?(epoch) && @period.cover?(later)
+
+    later if offset(epoch) - offset(later) == 3600
+  end
+
+  private
+
+  # The offset at `epoch`. Keeps the period it belongs to, as a range of
+  # epochs: a period without a start or an end gives an open range.
+  def offset(epoch)
+    period = @timezone.period_for(Time.at(epoch))
+    @period = (period.starts_at&.value)...(period.ends_at&.value)
+
+    period.utc_total_offset
+  end
 end
