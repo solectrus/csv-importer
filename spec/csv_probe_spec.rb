@@ -2,40 +2,18 @@ describe CsvProbe do
   let(:checker) { described_class.new(file_path) }
 
   describe '#adapter_class' do
-    context 'when a Senec file is given' do
-      Dir
-        .glob('spec/data/senec/*.csv')
-        .each do |file_path|
-          let(:file_path) { file_path }
-
-          it 'returns the SenecAdapter class' do
-            expect(checker.adapter_class).to eq(SenecAdapter)
-          end
+    # Each example builds its own probe: a `let` redefined in a loop would
+    # give every example the last file.
+    {
+      'spec/data/senec/*.csv' => SenecAdapter,
+      'spec/data/sungrow/*.csv' => SungrowAdapter,
+      'spec/data/solaredge/*.csv' => SolaredgeAdapter,
+    }.each do |pattern, adapter_class|
+      Dir.glob(pattern).each do |file_path|
+        it "returns #{adapter_class} for #{file_path}" do
+          expect(described_class.new(file_path).adapter_class).to eq(adapter_class)
         end
-    end
-
-    context 'when a Sungrow file is given' do
-      Dir
-        .glob('spec/data/sungrow/*.csv')
-        .each do |file_path|
-          let(:file_path) { file_path }
-
-          it 'returns the SungrowAdapter class' do
-            expect(checker.adapter_class).to eq(SungrowAdapter)
-          end
-        end
-    end
-
-    context 'when a SolarEdge file is given' do
-      Dir
-        .glob('spec/data/solaredge/*.csv')
-        .each do |file_path|
-          let(:file_path) { file_path }
-
-          it 'returns the SolaredgeAdapter class' do
-            expect(checker.adapter_class).to eq(SolaredgeAdapter)
-          end
-        end
+      end
     end
 
     context 'when something different is given' do
