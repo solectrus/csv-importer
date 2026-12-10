@@ -71,8 +71,15 @@ describe Import do
 
     let(:import) { described_class.new(config:) }
     let(:writer) { instance_double(FluxWriter, push: nil) }
+    let(:line) { logged_line { process } }
 
     before { allow(FluxWriter).to receive(:new).and_return(writer) }
+
+    # The pattern released versions of HELIOS count the files done with.
+    # They pull the `latest` image, so the line must match it still.
+    shared_examples 'a line HELIOS counts as a file done' do
+      it { expect(line).to match(/Imported .+ \(.+, \d+ (?:rows|points)\)/) }
+    end
 
     context 'with a file that holds rows' do
       let(:file_path) { 'spec/data/senec/week-11-2022.csv' }
@@ -94,10 +101,16 @@ describe Import do
 
       after { FileUtils.remove_entry(tmp_dir) }
 
-      it 'sends nothing' do
+      it 'sends no point' do
         process
-        expect(writer).not_to have_received(:push)
+        expect(writer).to have_received(:push).with([])
       end
+
+      it 'logs the file' do
+        expect(line).to eq("Imported #{file_path} (SenecAdapter, 0 rows)")
+      end
+
+      it_behaves_like 'a line HELIOS counts as a file done'
     end
   end
 

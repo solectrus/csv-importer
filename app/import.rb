@@ -46,11 +46,11 @@ class Import
       writer.push(buffer)
       buffer = []
     end
-    return if rows.zero?
-
     writer.push(buffer)
-    AppLogger.instance.info "Imported #{file_path} " \
-                              "(#{adapter_class}, #{rows} rows)"
+
+    # HELIOS counts the files done with this line. Every file of the total
+    # logs it, so HELIOS can tell whether it has read the line of each.
+    AppLogger.instance.info "Imported #{file_path} (#{adapter_class}, #{rows} rows)"
   end
 
   # Each row of a file, with the adapter of the file
