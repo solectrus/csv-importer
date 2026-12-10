@@ -77,6 +77,12 @@ describe Import, :aggregate_failures do
       expect(times.sort.each_cons(2).map { |a, b| b - a }.uniq).to eq([300])
     end
 
+    it 'logs the day, once for the repeated hour as well' do
+      expect(logged_line { points }).to eq(
+        "Imported #{file_path} (FroniusAdapter, 2025-10-26..2025-10-26, 288 rows)",
+      )
+    end
+
     it 'halves the summed readings of the repeated hour' do
       first = points.find { |point| point[:time] == 1_761_436_800 }
       second = points.find { |point| point[:time] == 1_761_440_400 }

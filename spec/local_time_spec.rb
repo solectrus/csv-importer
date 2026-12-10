@@ -60,6 +60,23 @@ describe LocalTime do
     end
   end
 
+  describe '#date' do
+    it 'reads the day just before local midnight' do
+      expect(local_time.date(local_time.epoch(2022, 3, 14, 23, 55, 0))).to eq(Date.new(2022, 3, 14))
+    end
+
+    # 00:05 in Berlin is 23:05 of the day before in UTC
+    it 'reads the day just after local midnight' do
+      expect(local_time.date(local_time.epoch(2022, 3, 15, 0, 5, 0))).to eq(Date.new(2022, 3, 15))
+    end
+
+    it 'reads the second of the repeated hour as the same day' do
+      expect(local_time.date(local_time.epoch(2025, 10, 26, 2, 30, 0) + 3600)).to eq(
+        Date.new(2025, 10, 26),
+      )
+    end
+  end
+
   describe '.zone' do
     it 'is the zone the import runs in' do
       described_class.zone = 'Europe/Berlin'

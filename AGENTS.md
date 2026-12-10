@@ -19,6 +19,15 @@ The sensor names are a closed set: `config.field(:x)` calls `influx_sensor_x` on
 
 `Config` is a frozen `Data` object. Memoization ivars must be assigned **before** `super` in `initialize`, or the assignment raises. Every env var it reads is documented in the README table; keep the two in sync.
 
+## Log output
+
+HELIOS reads the log of a run. Two lines are an interface:
+
+- `Imported <path> (<Adapter>, <first>..<last>, <N> rows)`, one line for each file. The days are the first and the last local day of its points. A file without a point leaves them out.
+- `Imported <N> files`, at the end of the run.
+
+HELIOS compares the number of file lines with the total. So every file must log its line, an empty file too. Released HELIOS versions expect `, <N> rows)` at the end of a file line. Change these lines only together with HELIOS.
+
 ## Testing
 
 `bundle exec rspec`. No services needed.

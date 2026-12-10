@@ -71,6 +71,7 @@ describe Import do
 
     let(:import) { described_class.new(config:) }
     let(:writer) { instance_double(FluxWriter, push: nil) }
+
     let(:line) { logged_line { process } }
 
     before { allow(FluxWriter).to receive(:new).and_return(writer) }
@@ -79,6 +80,17 @@ describe Import do
     # They pull the `latest` image, so the line must match it still.
     shared_examples 'a line HELIOS counts as a file done' do
       it { expect(line).to match(/Imported .+ \(.+, \d+ (?:rows|points)\)/) }
+    end
+
+    # A file written for the example, from its `content`
+    shared_context 'with a file of its own' do
+      let(:file_path) { "#{tmp_dir}/import.csv" }
+      let(:tmp_dir) { Dir.mktmpdir }
+      let(:senec_header) { File.open('spec/data/senec/week-11-2022.csv', &:readline).chomp }
+
+      before { File.write(file_path, content) }
+
+      after { FileUtils.remove_entry(tmp_dir) }
     end
 
     context 'with a file that holds rows' do
@@ -90,23 +102,76 @@ describe Import do
       end
     end
 
-    context 'with a file that holds nothing but its header row' do
-      let(:file_path) { "#{tmp_dir}/header-only.csv" }
-      let(:tmp_dir) { Dir.mktmpdir }
+    context 'with a file over several days' do
+      let(:file_path) { 'spec/data/solaredge/input.csv' }
 
-      before do
-        header = File.open('spec/data/senec/week-11-2022.csv', &:readline)
-        File.write(file_path, header)
+      it 'logs the first and the last day' do
+        expect(line).to eq(
+          "Imported #{file_path} (SolaredgeAdapter, 2021-10-10..2021-10-28, 19 rows)",
+        )
       end
 
-      after { FileUtils.remove_entry(tmp_dir) }
+      it_behaves_like 'a line HELIOS counts as a file done'
+    end
+
+    context 'with the rows in reverse order' do
+      include_context 'with a file of its own'
+
+      let(:content) do
+        header, *rows = File.readlines('spec/data/solaredge/input.csv')
+        [header, *rows.reverse].join
+      end
+
+      it 'logs the first and the last day all the same' do
+        expect(line).to eq(
+          "Imported #{file_path} (SolaredgeAdapter, 2021-10-10..2021-10-28, 19 rows)",
+        )
+      end
+    end
+
+    # 23:55 and 00:05 in Berlin are 22:55 and 23:05 in UTC, one day only.
+    context 'with a point on each side of local midnight' do
+      include_context 'with a file of its own'
+
+      let(:content) do
+        "#{senec_header}\n14.03.2022 23:55:00;0,2;0;0,2;0;0;0;0;0\n" \
+          "15.03.2022 00:05:00;0,2;0;0,2;0;0;0;0;0\n"
+      end
+
+      it 'logs the days of the local clock' do
+        expect(line).to eq("Imported #{file_path} (SenecAdapter, 2022-03-14..2022-03-15, 2 rows)")
+      end
+    end
+
+    context 'with every SENEC column ignored' do
+      let(:file_path) { 'spec/data/senec/week-11-2022.csv' }
+      let(:config) do
+        Config.from_env(
+          senec_ignore: %i[
+            inverter_power house_power grid_power_plus grid_power_minus
+            bat_power_plus bat_power_minus bat_fuel_charge
+          ],
+        )
+      end
+
+      it 'logs the file without days' do
+        expect(line).to eq("Imported #{file_path} (SenecAdapter, 8 rows)")
+      end
+
+      it_behaves_like 'a line HELIOS counts as a file done'
+    end
+
+    context 'with a file that holds nothing but its header row' do
+      include_context 'with a file of its own'
+
+      let(:content) { "#{senec_header}\n" }
 
       it 'sends no point' do
         process
         expect(writer).to have_received(:push).with([])
       end
 
-      it 'logs the file' do
+      it 'logs the file without days' do
         expect(line).to eq("Imported #{file_path} (SenecAdapter, 0 rows)")
       end
 

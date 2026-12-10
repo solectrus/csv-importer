@@ -2,6 +2,7 @@ require 'csv'
 require_relative 'app_logger'
 require_relative 'flux_writer'
 require_relative 'csv_probe'
+require_relative 'span'
 
 class Import
   def self.run(config:)
@@ -37,10 +38,13 @@ class Import
     adapter_class = CsvProbe.new(file_path).adapter_class
     buffer = []
     rows = 0
+    span = Span.new
 
     each_row(file_path, adapter_class) do |adapter, row|
       rows += 1
-      buffer.concat(adapter.points(row))
+      points = adapter.points(row)
+      span.add(points)
+      buffer.concat(points)
       next if buffer.size < FluxWriter::BATCH_SIZE
 
       writer.push(buffer)
@@ -48,9 +52,14 @@ class Import
     end
     writer.push(buffer)
 
-    # HELIOS counts the files done with this line. Every file of the total
-    # logs it, so HELIOS can tell whether it has read the line of each.
-    AppLogger.instance.info "Imported #{file_path} (#{adapter_class}, #{rows} rows)"
+    # HELIOS reads this line: it counts the files done, and resets the daily
+    # summaries of the days in the span. Every file of the total logs it, so
+    # HELIOS can tell whether it has read the line of each. The span goes
+    # before the rows, as released versions of HELIOS expect `, <N> rows)` at
+    # the end. A file without a point has no days: it holds its header row
+    # only, or SENEC_IGNORE drops every column.
+    summary = [adapter_class, span.days, "#{rows} rows"].compact.join(', ')
+    AppLogger.instance.info "Imported #{file_path} (#{summary})"
   end
 
   # Each row of a file, with the adapter of the file

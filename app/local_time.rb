@@ -1,3 +1,4 @@
+require 'date'
 require 'tzinfo'
 
 # Wall-clock time in a time zone, as epoch seconds.
@@ -32,6 +33,11 @@ class LocalTime
     jumped = Time.utc(year, month, day, hour, minute, second) + 3600
 
     epoch(jumped.year, jumped.month, jumped.day, jumped.hour, jumped.min, jumped.sec)
+  end
+
+  # The day the clock shows at `epoch`.
+  def date(epoch)
+    @timezone.to_local(Time.at(epoch)).to_date
   end
 
   # The second moment the clock shows the time of `epoch`, one hour later on
