@@ -18,7 +18,7 @@ The format is detected automatically from the first line of each file, so you ca
 
 - **SENEC** — exported from mein-senec.de, one row per reading
 - **Sungrow** — exported from portaleu.isolarcloud.com, one row per reading
-- **SolarEdge** — exported from monitoring.solaredge.com, one row per day, which the importer spreads over 288 points of 5 minutes each (see [details in the wiki](https://github.com/solectrus/csv-importer/wiki/SolarEdge))
+- **SolarEdge** — exported from monitoring.solaredge.com, one row per day, which the importer spreads over the day in steps of 5 minutes: 288 points, or 276 and 300 on the days the clock moves (see [details in the wiki](https://github.com/solectrus/csv-importer/wiki/SolarEdge))
 - **Fronius** — a report of detail data from solarweb.com, one row per 5 minutes
 
 Not every format carries every sensor:

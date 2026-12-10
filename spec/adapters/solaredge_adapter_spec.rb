@@ -67,6 +67,40 @@ describe SolaredgeAdapter do
       expect(points.last[:time]).to eq(1_717_106_100)
     end
 
+    # The clock moves forward: the day lasts 23 hours.
+    context 'with the day the clock moves forward' do
+      let(:row) { ['27.03.2022', '2300', '0', '0'] }
+
+      it 'spreads the day over 23 hours' do
+        expect(points.length).to eq(23 * 60 / 5)
+      end
+
+      it 'ends at the last step of the day' do
+        expect(LocalTime.zone.date(points.last[:time])).to eq(Date.new(2022, 3, 27))
+      end
+
+      it 'reads the energy as the average power over 23 hours' do
+        expect(points.first[:fields][:inverter_power]).to eq(100)
+      end
+    end
+
+    # The clock moves back: the day lasts 25 hours.
+    context 'with the day the clock moves back' do
+      let(:row) { ['30.10.2022', '2500', '0', '0'] }
+
+      it 'spreads the day over 25 hours' do
+        expect(points.length).to eq(25 * 60 / 5)
+      end
+
+      it 'ends at the last step of the day' do
+        expect(points.last[:time]).to eq(LocalTime.zone.epoch(2022, 10, 30, 23, 55, 0))
+      end
+
+      it 'reads the energy as the average power over 25 hours' do
+        expect(points.first[:fields][:inverter_power]).to eq(100)
+      end
+    end
+
     context 'when the timestamp has an unknown shape' do
       let(:row) { %w[2024-05-30 48958 6472 36029] }
 
