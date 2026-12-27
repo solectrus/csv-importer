@@ -134,7 +134,7 @@ InfluxDB keeps one type for each field, for example integer or float. If a field
 
 ## Development
 
-Ruby 4.0 (see `.ruby-version`) is all you need, no services:
+Ruby 4.1 (see `.ruby-version`) is all you need, no services:
 
 ```bash
 bundle install
