@@ -1,5 +1,8 @@
 name: Continuous integration
 
+permissions:
+  contents: read
+
 on:
   push:
     branches:
@@ -58,6 +61,10 @@ jobs:
     env:
       REGISTRY_IMAGE: ghcr.io/solectrus/csv-importer
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
       - name: Prepare
         run: |
@@ -82,8 +89,8 @@ jobs:
         uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.CR_PAT }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push by digest
         id: build
@@ -121,6 +128,9 @@ jobs:
     env:
       REGISTRY_IMAGE: ghcr.io/solectrus/csv-importer
 
+    permissions:
+      packages: write
+
     steps:
       - name: Download digests
         uses: actions/download-artifact@v8
@@ -153,8 +163,8 @@ jobs:
         uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.CR_PAT }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create manifest list and push
         working-directory: ${{ runner.temp }}/digests
