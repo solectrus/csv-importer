@@ -9,6 +9,11 @@ on:
       - develop
     tags:
       - v*
+    # Not for pull requests: They require the "test" check, which would stay
+    # pending forever if the workflow did not start.
+    paths-ignore:
+      - '**.md'
+      - LICENSE
   pull_request:
     branches:
       - develop
@@ -47,6 +52,7 @@ jobs:
 
   build:
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
     if: ${{ github.triggering_actor != 'dependabot[bot]' }}
 
     strategy:
@@ -123,6 +129,7 @@ jobs:
 
   merge:
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     needs: [test, build]
 
     env:
