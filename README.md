@@ -146,7 +146,7 @@ Adding a vendor format means adding one adapter in `app/adapters/` and a real sa
 
 ## License
 
-Copyright (c) 2020-2026 Georg Ledermann, released under the MIT License
+Copyright (c) 2020-2027 Georg Ledermann, released under the MIT License
 
 Many thanks to these incredible people for improving this project:
 

@@ -14,7 +14,7 @@ logger.info 'CSV importer for SOLECTRUS, ' \
               "Version #{ENV.fetch('VERSION', '<unknown>')}, " \
               "built at #{ENV.fetch('BUILDTIME', '<unknown>')}"
 logger.info 'https://github.com/solectrus/csv-importer'
-logger.info 'Copyright (c) 2020-2026 Georg Ledermann and contributors, released under the MIT License'
+logger.info 'Copyright (c) 2020-2027 Georg Ledermann and contributors, released under the MIT License'
 
 config = Config.from_env
 
